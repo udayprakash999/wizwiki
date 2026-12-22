@@ -3,15 +3,17 @@ const randomBtn = document.getElementById("randomBtn");
 const articleWrapper = document.getElementById("articleWrapper");
 const searchWiki = document.getElementById("searchWiki");
 const inputSearch = document.getElementById("inputSearch");
+const nextButton = document.getElementById("next");
 // URL
 const searchRandom = `https://en.wikipedia.org/api/rest_v1/page/random/summary/`;
-
+const searchBaseURL = `https://en.wikipedia.org/w/rest.php/v1/search/page?q`
 async function searchRandomWiki() {
   const response = await fetch(searchRandom);
   const result = await response.json();
   generateArticle(result);
 }
 function generateArticle(data) {
+  articleWrapper.innerHTML = ``;
   // Text Data
   const title = data.title;
   const desc = data.description;
@@ -24,8 +26,6 @@ function generateArticle(data) {
   // Link
   const urlDesktop = data.content_urls.desktop.page;
   const urlMobile = data.content_urls.mobile.page;
-
-  console.log(data);
   const articleModal = document.createElement("div");
   articleModal.classList.add("articleModal");
   articleModal.innerHTML = `
@@ -46,18 +46,15 @@ function generateArticle(data) {
         </div>
       `;
   articleWrapper.appendChild(articleModal);
-  //   const closeBtn = document.getElementById("closeBtn");
-  //   closeBtn.addEventListener("click", () => {
-  //     overlayModal.classList.remove("active");
-  //     overlayModal.innerHTML = "";
-  //   });
 }
 
 searchRandomWiki();
-
+nextButton.addEventListener("click", () => {
+  searchRandomWiki();
+});
 searchWiki.addEventListener("submit", (e) => {
   e.preventDefault();
   const result = inputSearch.value;
-  console.log(result)
-  searchWiki.reset()
+  console.log(result);
+  searchWiki.reset();
 });

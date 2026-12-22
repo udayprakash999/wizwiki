@@ -100,59 +100,6 @@ header .searchBar {
   padding: 0.5rem 1rem;
   border: none;
 }
-/* .header-icon {
-  position: absolute;
-  bottom: 0%;
-  right: 0;
-  height: 40vh;
-}
-.header-icon img {
-  height: 100%;
-}
-.header-button {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-.btn-wrapper {
-  padding: 0.5rem;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.header-button button {
-  padding: 1rem 2rem;
-  font-size: 2.5rem;
-  transform: rotate(-5deg);
-  border-radius: 1rem;
-  border: none;
-  z-index: 20;
-  background: var(--background);
-}
-.btn-wrapper::before {
-  content: "";
-  width: 100%;
-  height: 100%;
-  background-color: var(--accent);
-  border-radius: 1.25rem;
-  position: absolute;
-  transform: rotate(-5deg);
-  z-index: -10;
-}
-.btn-wrapper:hover {
-  transform: scale(1.2);
-  color: var(--accent);
-}
-.btn-wrapper:hover button {
-  transform: rotate(0);
-}
-
-.btn-wrapper:hover::before {
-  transform: rotate(0);
-  background-color: var(--accent-hover);
-} */
 
 /* Main; */
 
@@ -198,6 +145,7 @@ main {
 }
 .articleModal:hover .articleThumbnail img {
   transform: scale(1.1);
+  aspect-ratio: 3/4;
 }
 .articleBody .articleExtract {
   width: 50%;
@@ -211,6 +159,19 @@ main {
 }
 .articleLink {
   margin-top: 1.5rem;
+  padding: 0.25rem 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
+}
+.nextButton {
+  position: fixed;
+  bottom: 0%;
+  left: 0%;
+  padding: 1rem 2rem;
+}
+.nextButton button {
+  background: none;
+  font-size: 1.5rem;
   padding: 0.25rem 1.5rem;
   border: 1px solid var(--accent);
   border-radius: 0.75rem;
