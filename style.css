@@ -42,7 +42,6 @@ button {
 #app {
   position: relative;
   inset: 0;
-  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -58,6 +57,7 @@ button {
   height: 10rem;
   width: auto;
 }
+/* header */
 nav {
   width: 100%;
   display: flex;
@@ -78,6 +78,7 @@ header {
 header .searchBar {
   padding: 0.5rem 3rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
@@ -99,6 +100,29 @@ header .searchBar {
   border-radius: 0.5rem;
   padding: 0.5rem 1rem;
   border: none;
+}
+
+/* SuggestionList */
+.suggestionList {
+  width: 100%;
+  position: relative;
+}
+.suggestionList ul {
+  width: 100%;
+  background-color: var(--highlight);
+  position: absolute;
+  list-style: none;
+  padding: 0.5rem 1rem;
+  display: none;
+  z-index: 800;
+}
+#suggestionList.autoSuggest {
+  display: block;
+}
+.suggestionList .listItem {
+  border-bottom: 1px solid var(--muted);
+  font-size: 0.75rem;
+  padding: 0.5rem;
 }
 
 /* Main; */
@@ -142,10 +166,6 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.articleModal:hover .articleThumbnail img {
-  transform: scale(1.1);
-  aspect-ratio: 3/4;
 }
 .articleBody .articleExtract {
   width: 50%;

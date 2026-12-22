@@ -4,13 +4,37 @@ const articleWrapper = document.getElementById("articleWrapper");
 const searchWiki = document.getElementById("searchWiki");
 const inputSearch = document.getElementById("inputSearch");
 const nextButton = document.getElementById("next");
+const suggestionList = document.getElementById("suggestionList");
 // URL
 const searchRandom = `https://en.wikipedia.org/api/rest_v1/page/random/summary/`;
-const searchBaseURL = `https://en.wikipedia.org/w/rest.php/v1/search/page?q`
+const searchBaseURL = `https://en.wikipedia.org/w/rest.php/v1/search/page?q=`;
+
 async function searchRandomWiki() {
   const response = await fetch(searchRandom);
   const result = await response.json();
   generateArticle(result);
+}
+async function searchSpecificWiki(term) {
+  if (term.length > 2) {
+    const response = await fetch(`${searchBaseURL}${term}&limit=10`);
+    const result = await response.json();
+    suggestionList.classList.add('autoSuggest')
+    suggestionList.innerHTML = "";
+    genrateSuggestionList(result);
+  } else {
+    suggestionList.innerHTML = "";
+    suggestionList.classList.remove('autoSuggest')
+  }
+}
+function genrateSuggestionList(data) {
+  const list = data.pages;
+  list.forEach((e) => {
+    console.log(e.title);
+    const listItem = document.createElement("li");
+    listItem.classList.add("listItem");
+    listItem.innerHTML = e.title;
+    suggestionList.appendChild(listItem);
+  });
 }
 function generateArticle(data) {
   articleWrapper.innerHTML = ``;
@@ -52,9 +76,12 @@ searchRandomWiki();
 nextButton.addEventListener("click", () => {
   searchRandomWiki();
 });
-searchWiki.addEventListener("submit", (e) => {
+searchWiki.addEventListener("change", (e) => {
   e.preventDefault();
   const result = inputSearch.value;
   console.log(result);
-  searchWiki.reset();
+});
+inputSearch.addEventListener("input", (e) => {
+  console.log(e.target.value);
+  searchSpecificWiki(e.target.value);
 });
