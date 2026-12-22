@@ -11,10 +11,11 @@
     />
   </head>
   <body>
-    <div id="overlayModal" class="modal">
-
-    </div>
+    <div id="overlayModal" class="modal"></div>
     <div id="app">
+      <div class="wizIcon">
+        <img src="./icon.png" alt="" />
+      </div>
       <header>
         <nav>
           <div id="logo">
@@ -25,16 +26,16 @@
             <a href="#" class="nav-link"><i class="fa-brands fa-github"></i></a>
           </div>
         </nav>
-        <div class="header-icon">
-          <img src="../icon.png" alt="" />
-        </div>
-        <div class="header-button">
-          <div class="btn-wrapper">
-            <button id="randomBtn">Let's Dive In</button>
-          </div>
+        <div class="searchBar">
+          <form id="searchWiki">
+            <input type="text" name="input" id="inputSearch" />
+            <button type="submit">Search</button>
+          </form>
         </div>
       </header>
-      <main></main>
+      <main id="articleWrapper">
+
+      </main>
       <footer></footer>
     </div>
     <script src="app.js"></script>

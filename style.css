@@ -36,10 +36,27 @@ button {
   font-family: var(--display);
   font-weight: 600;
 }
+::-webkit-scrollbar {
+  width: 0;
+}
 #app {
   position: relative;
   inset: 0;
-  z-index: 9999;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.wizIcon {
+  position: fixed;
+  bottom: 0%;
+  right: 0%;
+  padding: 1rem 2rem;
+}
+.wizIcon img {
+  height: 10rem;
+  width: auto;
 }
 nav {
   width: 100%;
@@ -47,7 +64,6 @@ nav {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 3rem;
-  border-bottom: 1px solid var(--muted);
 }
 #logo,
 .nav-link {
@@ -56,10 +72,35 @@ nav {
 
 header {
   width: 100%;
-  height: 100vh;
   position: relative;
+  /* border-bottom: 1px solid var(--muted); */
 }
-.header-icon {
+header .searchBar {
+  padding: 0.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.searchBar form {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.searchBar form input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+}
+.searchBar form button {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+}
+/* .header-icon {
   position: absolute;
   bottom: 0%;
   right: 0;
@@ -111,47 +152,30 @@ header {
 .btn-wrapper:hover::before {
   transform: rotate(0);
   background-color: var(--accent-hover);
+} */
+
+/* Main; */
+
+main {
+  width: 100%;
+  height: 100%;
 }
-
-/* Overlay Modal; */
-
-#overlayModal {
-  position: fixed;
-  inset: 0;
-  backdrop-filter: blur(4px);
-  z-index: 10000;
+#articleWrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--muted);
-  opacity: 0;
-  pointer-events: none;
-}
-#overlayModal.active {
-  pointer-events: all;
-  opacity: 1;
 }
 .articleModal {
-  width: 80%;
+  width: 90%;
   display: flex;
   flex-direction: column;
   border-radius: 1.25rem;
-  border: 1px solid var(--accent);
   padding: 2rem;
-  background: var(--accent);
-  color: var(--background);
-  position: relative;
-}
-#closeBtn {
-  position: absolute;
-  right: 2%;
-  top: 5%;
-}
-#closeBtn:hover {
-  scale: 1.2;
 }
 .articleHeader {
   width: 100%;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--muted);
 }
 .articleHeader h2 {
   font-size: 2rem;
@@ -168,7 +192,6 @@ header {
 .articleBody .articleThumbnail {
   border-radius: 1rem;
   overflow: hidden;
-  background-color: darkcyan;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -185,4 +208,10 @@ header {
   text-align: justify;
   font-size: 1.25rem;
   gap: 1rem;
+}
+.articleLink {
+  margin-top: 1.5rem;
+  padding: 0.25rem 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
 }
