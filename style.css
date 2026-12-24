@@ -18,3 +18,92 @@ header {
   display: flex;
   gap: 2rem;
 }
+
+.hero {
+  width: 100%;
+  height: 85vh;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+}
+.hero-content {
+  width: 45%;
+}
+.hero-profile {
+  width: 45%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-profile #imageOTD {
+  width: 85%;
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+#imageOTD img {
+  width: 100%;
+  height: auto;
+  transition: all 0.5s ease-in-out;
+}
+#imageOTD:hover img {
+  transform: scale(1.2);
+}
+.imageDetail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1rem;
+  gap: 0.5rem;
+  color: var(--background);
+  opacity: 0;
+}
+#imageOTD:hover .imageDetail {
+  opacity: 1;
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9));
+}
+
+/* top featured article */
+.tfa {
+  width: 85%;
+  margin: auto;
+  border: 1px solid var(--highlight);
+  padding: 2rem 3rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(3px);
+}
+#tfa {
+  display: flex;
+  gap: 2rem;
+}
+#tfa .articleData{
+    width: 50%;
+}
+.articleData h3{
+    font-size: 2.5rem;
+}
+.articleData span{
+    opacity: 0.8;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+.articleData p{
+    width: 70%;
+    font-weight: 1.15rem;
+}
+#tfa .articleProfile {
+  width: 45%;
+}
+.articleProfile img {
+  width: 100%;
+  aspect-ratio: 1/1;
+}
