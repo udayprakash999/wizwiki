@@ -72,12 +72,15 @@ header {
   background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9));
 }
 
-/* top featured article */
-.tfa {
+/* main */
+section {
   width: 85%;
   margin: auto;
-  border: 1px solid var(--highlight);
   padding: 2rem 3rem;
+}
+/* top featured article */
+.tfa {
+  border: 1px solid var(--highlight);
   border-radius: 1rem;
   backdrop-filter: blur(3px);
 }
@@ -85,20 +88,20 @@ header {
   display: flex;
   gap: 2rem;
 }
-#tfa .articleData{
-    width: 50%;
+#tfa .articleData {
+  width: 50%;
 }
-.articleData h3{
-    font-size: 2.5rem;
+.articleData h3 {
+  font-size: 2.5rem;
 }
-.articleData span{
-    opacity: 0.8;
-    font-size: 1.5rem;
-    font-weight: 400;
+.articleData span {
+  opacity: 0.8;
+  font-size: 1.5rem;
+  font-weight: 400;
 }
-.articleData p{
-    width: 70%;
-    font-weight: 1.15rem;
+.articleData p {
+  width: 70%;
+  font-weight: 1.15rem;
 }
 #tfa .articleProfile {
   width: 45%;
@@ -106,4 +109,35 @@ header {
 .articleProfile img {
   width: 100%;
   aspect-ratio: 1/1;
+}
+
+/* mostread */
+#mostread {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.mostReadDiv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 30%;
+  height: auto;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--highlight);
+}
+.mostReadDiv img {
+  width: 30%;
+  height: auto;
+  border-radius: 1rem;
+}
+.mostReadDiv p{
+    font-size: 0.75rem;
+}
+.mostReadDiv span{
+    font-size: 0.5rem;
+    color: var(--accent);
 }

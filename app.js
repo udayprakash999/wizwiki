@@ -49,13 +49,31 @@ function fetchTFA(data) {
         <h3>${title}</h3>
         <span>${description}</span>
         <p>${extract}</p>
-    </div>
+        </div>
     <div class="articleProfile">
-        <img src="${image}">
+    <img src="${image}">
     </div>
   `;
 }
 function fetchMostRead(data) {
   console.log(data);
+  data.articles.slice(0, 11).forEach((article) => {
+    const title = article.normalizedtitle;
+    const description = article.description;
+    const image = article.thumbnail?.source || "";
+    const views = article.views;
+    const mostreadBlock = document.createElement("div");
+    mostreadBlock.classList.add("mostReadDiv");
+    mostreadBlock.innerHTML = `
+    ${ article.thumbnail?.source ? `<img src=${image}>` : ""}
+    <div>
+    <h3>${title}</h3>
+    <p>${description}</p>
+    <span>${views} views</span>
+    </div>
+    `;
+    mostread.appendChild(mostreadBlock);
+  });
 }
+
 fetchData();
