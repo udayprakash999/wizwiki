@@ -31,6 +31,14 @@ header {
 .hero-content {
   width: 45%;
 }
+.hero-content h3{
+    font-weight: 300;
+    font-size: 0.85rem;
+    line-height: 1;
+}
+.hero-content h1{
+    font-size: 2.5rem;
+}
 .hero-profile {
   width: 45%;
   height: 100%;
@@ -73,15 +81,23 @@ header {
 }
 
 /* main */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
 section {
-  width: 85%;
+  width: 90%;
   margin: auto;
-  padding: 2rem 3rem;
+}
+.sectionHeading {
+  font-size: 2rem;
 }
 /* top featured article */
 .tfa {
   border: 1px solid var(--highlight);
   border-radius: 1rem;
+  padding: 2rem 3rem;
   backdrop-filter: blur(3px);
 }
 #tfa {
@@ -89,22 +105,23 @@ section {
   gap: 2rem;
 }
 #tfa .articleData {
-  width: 50%;
+  width: 100%;
 }
 .articleData h3 {
   font-size: 2.5rem;
 }
 .articleData span {
   opacity: 0.8;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 400;
 }
 .articleData p {
+  margin-top: 1.5rem;
   width: 70%;
   font-weight: 1.15rem;
 }
 #tfa .articleProfile {
-  width: 45%;
+  width: 35%;
 }
 .articleProfile img {
   width: 100%;
@@ -117,6 +134,7 @@ section {
   align-items: stretch;
   gap: 1.5rem;
   flex-wrap: wrap;
+  width: 100%;
 }
 .mostReadDiv {
   display: flex;
@@ -128,6 +146,7 @@ section {
   padding: 0.25rem 0.5rem;
   border-radius: 1rem;
   border: 1px solid var(--highlight);
+  background: var(--surface);
 }
 .mostReadDiv img {
   width: 30%;
@@ -149,19 +168,55 @@ section {
   margin-top: 2rem;
   gap: 1rem;
 }
-.otdDiv{
-    padding: 0.5rem 1rem;
-    display: flex;
-    gap: 2rem;
-    border-bottom: 1px solid var(--highlight);
+.otdDiv {
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid var(--muted);
+  background: var(--surface);
 }
-.otdDiv h3{
-    color: var(--accent);
+.otdDiv h3 {
+  color: var(--accent);
 }
-.otdDiv p{
-    text-align: justify;
+.otdDiv p {
+  text-align: justify;
 }
-.otdDiv:first-child{
-    border-top: 1px solid var(--highlight);
-    
+.otdDiv:first-child {
+  border-top: 1px solid var(--muted);
+}
+
+/* dyk */
+.dykDiv {
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid var(--muted);
+  background: var(--surface);
+}
+.dykDiv h3 {
+  color: var(--accent);
+}
+.dykDiv p {
+  text-align: justify;
+}
+.dykDiv:first-child {
+  border-top: 1px solid var(--muted);
+}
+
+/* footer */
+footer {
+  padding: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-top: 1px solid var(--highlight);
+}
+footer h3 {
+  font-size: 1.25rem;
+}
+footer a {
+  font-size: 1.5rem;
+  color: var(--accent);
 }

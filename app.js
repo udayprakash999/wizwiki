@@ -10,6 +10,7 @@ const imageOTD = document.getElementById("imageOTD");
 const tfa = document.getElementById("tfa");
 const mostread = document.getElementById("mostread");
 const otd = document.getElementById("otd");
+const dyk = document.getElementById("dyk");
 
 async function fetchData() {
   try {
@@ -23,6 +24,7 @@ async function fetchData() {
     fetchTFA(result.tfa);
     fetchMostRead(result.mostread);
     fetchOTD(result.onthisday);
+    fetchDYK(result.dyk);
   } catch (error) {
     console.error(error);
   }
@@ -80,7 +82,6 @@ function fetchOTD(data) {
   data.forEach((elem) => {
     const text = elem.text;
     const year = elem.year;
-    console.log(text, year);
     const otdBlock = document.createElement("div");
     otdBlock.classList.add("otdDiv");
     otdBlock.innerHTML = `
@@ -88,6 +89,17 @@ function fetchOTD(data) {
         <p>${text}</p>
     `;
     otd.appendChild(otdBlock);
+  });
+}
+function fetchDYK(data) {
+  console.log(data);
+  data.forEach((elem) => {
+    const dykDiv = document.createElement("div");
+    dykDiv.classList.add("dykDiv");
+    dykDiv.innerHTML = `
+        <p>${elem.html}</p>
+    `;
+    dyk.appendChild(dykDiv);
   });
 }
 fetchData();
