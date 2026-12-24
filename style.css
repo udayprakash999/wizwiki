@@ -10,6 +10,9 @@ nav {
 #logo {
   font-size: 1.75rem;
 }
+.nav-link {
+  font-size: 1.5rem;
+}
 header {
   width: 100%;
 }
@@ -25,19 +28,18 @@ header {
   display: flex;
   gap: 2rem;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: 1rem 3rem;
 }
 .hero-content {
   width: 45%;
 }
-.hero-content h3{
-    font-weight: 300;
-    font-size: 0.85rem;
-    line-height: 1;
+.hero-content h3 {
+  font-weight: 300;
+  line-height: 1;
 }
-.hero-content h1{
-    font-size: 2.5rem;
+.hero-content h1 {
+  font-size: 4.5rem;
 }
 .hero-profile {
   width: 45%;
@@ -47,7 +49,7 @@ header {
   justify-content: center;
 }
 .hero-profile #imageOTD {
-  width: 85%;
+  width: 100%;
   border-radius: 1rem;
   overflow: hidden;
   position: relative;
@@ -56,7 +58,7 @@ header {
 #imageOTD img {
   width: 100%;
   height: auto;
-  transition: all 0.5s ease-in-out;
+  transition: all 0.8s ease;
 }
 #imageOTD:hover img {
   transform: scale(1.2);
@@ -70,14 +72,27 @@ header {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 1rem;
+  padding: 1rem 2rem;
   gap: 0.5rem;
   color: var(--background);
   opacity: 0;
+  font-size: 1.5rem;
+}
+.imageDetail h4 {
+  font-size: 2rem;
+  width: 100%;
+  text-align: start;
+  padding-left: 1rem;
+}
+.imageDetail p {
+  width: 100%;
+  text-align: justify;
+  font-size: 1.5rem;
+  padding: 1rem;
 }
 #imageOTD:hover .imageDetail {
   opacity: 1;
-  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9));
+  background: linear-gradient(rgba(0, 0, 0, 0.105), rgba(0, 0, 0, 0.73));
 }
 
 /* main */
@@ -91,7 +106,7 @@ section {
   margin: auto;
 }
 .sectionHeading {
-  font-size: 2rem;
+  font-size: 3.5rem;
 }
 /* top featured article */
 .tfa {
@@ -117,8 +132,11 @@ section {
 }
 .articleData p {
   margin-top: 1.5rem;
-  width: 70%;
+  width: 80%;
   font-weight: 1.15rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: justify;
 }
 #tfa .articleProfile {
   width: 35%;
@@ -126,14 +144,18 @@ section {
 .articleProfile img {
   width: 100%;
   aspect-ratio: 1/1;
+  padding: 0.5rem;
+  box-shadow: rgba(0, 0, 0, 0.655) 0px 3px 8px;
 }
 
 /* mostread */
 #mostread {
+  margin-top: 2rem;
   display: flex;
   align-items: stretch;
   gap: 1.5rem;
   flex-wrap: wrap;
+  justify-content: center;
   width: 100%;
 }
 .mostReadDiv {
@@ -144,20 +166,38 @@ section {
   height: auto;
   gap: 0.5rem;
   padding: 0.25rem 0.5rem;
-  border-radius: 1rem;
-  border: 1px solid var(--highlight);
-  background: var(--surface);
+  border-radius: 10px;
+  background: #cfc5a293;
+  transition: 0.5s ease;
+  cursor: pointer;
+  box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+}
+.mostReadDiv:hover {
+  background: #e9deb8;
+  box-shadow: rgba(0, 0, 0, 0.311) 0px 30px 80px;
+}
+.mostReadDiv h3{
+  font-size: 1.5rem;
+}
+.mostReadDiv p{
+  font-size: 0.9rem;
+}
+.mostReadDiv div{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 2rem;
 }
 .mostReadDiv img {
   width: 30%;
   height: auto;
   border-radius: 1rem;
 }
-.mostReadDiv p {
-  font-size: 0.75rem;
-}
 .mostReadDiv span {
-  font-size: 0.5rem;
+  font-size: 0.9rem;
   color: var(--accent);
 }
 
@@ -167,16 +207,19 @@ section {
   flex-direction: column;
   margin-top: 2rem;
   gap: 1rem;
+  
 }
 .otdDiv {
   padding: 0.75rem 1.5rem;
   display: flex;
+  align-items: center;
   gap: 2rem;
   border-bottom: 1px solid var(--muted);
-  background: var(--surface);
+  padding: 1rem;
 }
 .otdDiv h3 {
   color: var(--accent);
+  font-size: 1.5rem;
 }
 .otdDiv p {
   text-align: justify;
@@ -187,17 +230,18 @@ section {
 
 /* dyk */
 .dykDiv {
-  padding: 0.75rem 1.5rem;
+  padding: 1rem 1.5rem;
   display: flex;
+  align-items: center;
   gap: 2rem;
   border-bottom: 1px solid var(--muted);
-  background: var(--surface);
 }
 .dykDiv h3 {
   color: var(--accent);
 }
 .dykDiv p {
   text-align: justify;
+  font-size: 1.2rem;
 }
 .dykDiv:first-child {
   border-top: 1px solid var(--muted);

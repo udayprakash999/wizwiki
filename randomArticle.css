@@ -34,14 +34,22 @@ header .searchBar {
 }
 .searchBar form input {
   width: 100%;
-  padding: 0.5rem 1rem;
+  font-size: 16px;
+  outline: none;
+  padding: 0.8rem 1rem;
   border-radius: 0.5rem;
   border: none;
 }
 .searchBar form button {
   border-radius: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.8rem 1rem;
   border: none;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.searchBar form button:hover{
+box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 4px;
 }
 
 /* SuggestionList */
@@ -50,8 +58,8 @@ header .searchBar {
   position: relative;
 }
 .suggestionList ul {
-  width: 100%;
-  background-color: var(--highlight);
+  width: 95.5%;
+  background-color:  #cac3b0;
   position: absolute;
   list-style: none;
   padding: 0.5rem 1rem;
@@ -63,7 +71,7 @@ header .searchBar {
 }
 .suggestionList .listItem {
   border-bottom: 1px solid var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   padding: 0.5rem;
 }
 
@@ -74,49 +82,59 @@ main {
   height: 100%;
 }
 #articleWrapper {
+  height: 80vh;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .articleModal {
   width: 90%;
+  height: 100%;
+  padding: 2rem;
+  padding-top: 4rem;
   display: flex;
   flex-direction: column;
-  border-radius: 1.25rem;
-  padding: 2rem;
 }
 .articleHeader {
   width: 100%;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--muted);
+  padding: 1rem 2rem;
 }
 .articleHeader h2 {
   font-size: 2rem;
 }
 .articleHeader h4 {
-  font-size: 1.15rem;
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 400;
 }
 .articleBody {
   width: 100%;
+  height: 100%;
   display: flex;
   gap: 2rem;
-  padding: 2rem;
+  padding: 3rem;
 }
 .articleBody .articleThumbnail {
+  width: 30%;
   border-radius: 1rem;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
 .articleBody .articleExtract {
-  width: 50%;
+  width:70%;
+  padding: 0 2rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   text-align: justify;
-  font-size: 1.25rem;
+  line-height: 1.6;
+  font-size: 1.5rem;
   gap: 1rem;
 }
 .articleLink {
@@ -124,6 +142,12 @@ main {
   padding: 0.25rem 1.5rem;
   border: 1px solid var(--accent);
   border-radius: 0.75rem;
+  transition: 0.5 ease;
+  
+}
+.articleLink:hover{
+  color: #211c10;
+  box-shadow: #cac3b0 0px 4px 4px;
 }
 .nextButton {
   position: fixed;
