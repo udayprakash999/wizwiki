@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WizWiki</title>
+    <link rel="stylesheet" href="randomArticle.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.1.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="overlayModal" class="modal"></div>
+    <div id="app">
+      <div class="wizIcon">
+        <img src="./icon.png" alt="" />
+      </div>
+      <div class="nextButton">
+        <button id="next">Next</button>
+      </div>
+      <header>
+        <nav>
+          <div id="logo">
+            <span>WizWiki</span>
+          </div>
+          <div class="navbar">
+            <a href="#" class="nav-link"></a>
+            <a href="#" class="nav-link"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </nav>
+        <div class="searchBar">
+          <form id="searchWiki">
+            <input type="text" name="input" id="inputSearch" />
+            <button type="submit">Search</button>
+          </form>
+          <div class="suggestionList">
+            <ul id="suggestionList"></ul>
+          </div>
+        </div>
+      </header>
+      <main id="articleWrapper"></main>
+      <footer></footer>
+    </div>
+    <script src="randomArticle.js"></script>
+  </body>
+</html>

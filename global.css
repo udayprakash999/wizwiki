@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+:root {
+  --background: #dbd4bf;
+  --color: #59432b;
+  --accent: #3e3a34;
+  --accent-hover: #3e3a34a2;
+  --highlight: #b19d8a;
+  --muted: #0000004d;
+
+  --mono: "Space Mono", monospace;
+  --text: "Ubuntu", sans-serif;
+  --display: "Alegreya", serif;
+}
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s ease-in-out;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--background);
+  color: var(--color);
+  font-family: var(--text);
+}
+h1,
+h2,
+h3,
+#logo,
+a,
+button {
+  font-family: var(--display);
+  font-weight: 600;
+}
+::-webkit-scrollbar {
+  width: 0;
+}
+#app {
+  position: relative;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.wizIcon {
+  position: fixed;
+  bottom: 0%;
+  right: 0%;
+  padding: 1rem 2rem;
+}
+.wizIcon img {
+  height: 10rem;
+  width: auto;
+}

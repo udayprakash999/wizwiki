@@ -1,0 +1,140 @@
+@import url("./global.css");
+/* header */
+nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+}
+#logo,
+.nav-link {
+  font-size: 1.75rem;
+}
+
+header {
+  width: 100%;
+  position: relative;
+  /* border-bottom: 1px solid var(--muted); */
+}
+header .searchBar {
+  padding: 0.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.searchBar form {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.searchBar form input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+}
+.searchBar form button {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+}
+
+/* SuggestionList */
+.suggestionList {
+  width: 100%;
+  position: relative;
+}
+.suggestionList ul {
+  width: 100%;
+  background-color: var(--highlight);
+  position: absolute;
+  list-style: none;
+  padding: 0.5rem 1rem;
+  display: none;
+  z-index: 800;
+}
+#suggestionList.autoSuggest {
+  display: block;
+}
+.suggestionList .listItem {
+  border-bottom: 1px solid var(--muted);
+  font-size: 0.75rem;
+  padding: 0.5rem;
+}
+
+/* Main; */
+
+main {
+  width: 100%;
+  height: 100%;
+}
+#articleWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.articleModal {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem;
+  padding: 2rem;
+}
+.articleHeader {
+  width: 100%;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--muted);
+}
+.articleHeader h2 {
+  font-size: 2rem;
+}
+.articleHeader h4 {
+  font-size: 1.15rem;
+}
+.articleBody {
+  width: 100%;
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+}
+.articleBody .articleThumbnail {
+  border-radius: 1rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.articleBody .articleExtract {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: justify;
+  font-size: 1.25rem;
+  gap: 1rem;
+}
+.articleLink {
+  margin-top: 1.5rem;
+  padding: 0.25rem 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
+}
+.nextButton {
+  position: fixed;
+  bottom: 0%;
+  left: 0%;
+  padding: 1rem 2rem;
+}
+.nextButton button {
+  background: none;
+  font-size: 1.5rem;
+  padding: 0.25rem 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
+}
