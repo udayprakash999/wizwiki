@@ -134,10 +134,34 @@ section {
   height: auto;
   border-radius: 1rem;
 }
-.mostReadDiv p{
-    font-size: 0.75rem;
+.mostReadDiv p {
+  font-size: 0.75rem;
 }
-.mostReadDiv span{
-    font-size: 0.5rem;
+.mostReadDiv span {
+  font-size: 0.5rem;
+  color: var(--accent);
+}
+
+/* otd */
+#otd {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+.otdDiv{
+    padding: 0.5rem 1rem;
+    display: flex;
+    gap: 2rem;
+    border-bottom: 1px solid var(--highlight);
+}
+.otdDiv h3{
     color: var(--accent);
+}
+.otdDiv p{
+    text-align: justify;
+}
+.otdDiv:first-child{
+    border-top: 1px solid var(--highlight);
+    
 }

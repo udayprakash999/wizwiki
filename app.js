@@ -9,6 +9,7 @@ const baseURL = `https://en.wikipedia.org/api/rest_v1/feed/featured/${year}/${mo
 const imageOTD = document.getElementById("imageOTD");
 const tfa = document.getElementById("tfa");
 const mostread = document.getElementById("mostread");
+const otd = document.getElementById("otd");
 
 async function fetchData() {
   try {
@@ -21,6 +22,7 @@ async function fetchData() {
     fetchImage(result.image);
     fetchTFA(result.tfa);
     fetchMostRead(result.mostread);
+    fetchOTD(result.onthisday);
   } catch (error) {
     console.error(error);
   }
@@ -56,8 +58,7 @@ function fetchTFA(data) {
   `;
 }
 function fetchMostRead(data) {
-  console.log(data);
-  data.articles.slice(0, 11).forEach((article) => {
+  data.articles.slice(0, 12).forEach((article) => {
     const title = article.normalizedtitle;
     const description = article.description;
     const image = article.thumbnail?.source || "";
@@ -65,7 +66,7 @@ function fetchMostRead(data) {
     const mostreadBlock = document.createElement("div");
     mostreadBlock.classList.add("mostReadDiv");
     mostreadBlock.innerHTML = `
-    ${ article.thumbnail?.source ? `<img src=${image}>` : ""}
+    ${article.thumbnail?.source ? `<img src=${image}>` : ""}
     <div>
     <h3>${title}</h3>
     <p>${description}</p>
@@ -75,5 +76,18 @@ function fetchMostRead(data) {
     mostread.appendChild(mostreadBlock);
   });
 }
-
+function fetchOTD(data) {
+  data.forEach((elem) => {
+    const text = elem.text;
+    const year = elem.year;
+    console.log(text, year);
+    const otdBlock = document.createElement("div");
+    otdBlock.classList.add("otdDiv");
+    otdBlock.innerHTML = `
+        <h3>${year}</h3>
+        <p>${text}</p>
+    `;
+    otd.appendChild(otdBlock);
+  });
+}
 fetchData();
